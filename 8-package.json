@@ -1,0 +1,14 @@
+{
+  "name": "gymawaya-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GYMAWAYA — Suez gyms directory and equipment store (static site, Tailwind CSS)",
+  "scripts": {
+    "build:css": "tailwindcss -i input.css -o tailwind.css --minify",
+    "watch:css": "tailwindcss -i input.css -o tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الجيماوية | GYMAWAYA — دليل جيمات السويس ومتجر المعدات</title>
+    <meta
+      name="description"
+      content="الجيماوية: دليل جيمات محافظة السويس مع زحام لحظي لكل جيم، ومتجر أجهزة تعقيم المعدات ودعامات المفاصل، وحاسبة مؤشر كتلة الجسم."
+    />
+    <meta name="theme-color" content="#080b0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="الجيماوية | GYMAWAYA" />
+    <meta
+      property="og:description"
+      content="دليل جيمات السويس مع زحام لحظي، ومتجر معدات التعقيم ودعامات المفاصل."
+    />
+    <meta property="og:image" content="./brand.jpg" />
+    <link rel="icon" href="logo.webp" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tailwind.css" />
+    <link rel="preload" as="image" href="./brand.jpg" />
+  </head>
+  <body class="bg-ink text-white">
+    <a
+      href="#gyms"
+      class="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-2 focus:font-bold focus:text-black"
+      >تخطَّ إلى دليل الجيمات</a
+    >
+
+    <div
+      id="toastNotification"
+      class="pointer-events-none fixed left-1/2 top-4 z-[70] -translate-x-1/2 -translate-y-24 rounded-full bg-lime px-6 py-3 text-center text-sm font-extrabold text-black opacity-0 shadow-[0_16px_40px_-12px_rgba(163,255,18,.7)] transition-all duration-300"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <header class="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-xl">
+      <div class="container-x flex h-16 items-center justify-between gap-3 sm:h-[4.5rem]">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <img
+            src="logo.webp"
+            alt="شعار الجيماوية"
+            width="40"
+            height="40"
+            class="h-10 w-10 rounded-xl border border-lime/50 object-cover"
+          />
+          <span class="flex flex-col leading-tight">
+            <span class="text-base font-black text-lime sm:text-lg">الجيماوية</span>
+            <span class="font-display text-[9px] font-bold tracking-[.18em] text-white/70">GYMAWAYA · SUEZ</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-1 rounded-full border border-line bg-surface/60 p-1 md:flex">
+          <a href="#hero" data-nav-link class="rounded-full px-3.5 py-1.5 text-sm font-bold text-lime transition-colors">الرئيسية</a>
+          <a href="#gyms" data-nav-link class="rounded-full px-3.5 py-1.5 text-sm font-bold text-muted transition-colors hover:text-white">دليل الجيمات</a>
+          <a href="#store" data-nav-link class="rounded-full px-3.5 py-1.5 text-sm font-bold text-muted transition-colors hover:text-white">المتجر</a>
+          <a href="#supplements" data-nav-link class="rounded-full px-3.5 py-1.5 text-sm font-bold text-muted transition-colors hover:text-white">المكملات</a>
+          <a href="#calculator" data-nav-link class="rounded-full px-3.5 py-1.5 text-sm font-bold text-muted transition-colors hover:text-white">حاسبة اللياقة</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" data-nearest class="btn-primary hidden !px-4 !py-2 !text-xs sm:inline-flex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+            </svg>
+            أقرب جيم
+          </button>
+          <button
+            type="button"
+            id="navToggle"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-white md:hidden"
+            aria-label="فتح القائمة"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileNav" class="hidden border-t border-line bg-ink md:hidden">
+        <nav class="container-x flex flex-col gap-1 py-4">
+          <a href="#hero" class="rounded-xl px-3 py-3 text-sm font-bold text-lime">الرئيسية</a>
+          <a href="#gyms" class="rounded-xl px-3 py-3 text-sm font-bold text-white/85 hover:bg-surface">دليل الجيمات</a>
+          <a href="#store" class="rounded-xl px-3 py-3 text-sm font-bold text-white/85 hover:bg-surface">المتجر</a>
+          <a href="#supplements" class="rounded-xl px-3 py-3 text-sm font-bold text-white/85 hover:bg-surface">المكملات</a>
+          <a href="#calculator" class="rounded-xl px-3 py-3 text-sm font-bold text-white/85 hover:bg-surface">حاسبة اللياقة</a>
+          <button type="button" data-nearest class="btn-primary mt-2 w-full">أقرب جيم ليا</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="relative overflow-hidden border-b border-line">
+        <div class="pointer-events-none absolute inset-0 -z-10">
+          <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-lime/15 blur-[110px]"></div>
+          <div class="absolute -right-20 top-32 h-64 w-64 rounded-full bg-cyan/10 blur-[110px]"></div>
+        </div>
+
+        <div class="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
+          <div class="rise">
+            <span class="chip !border-lime/30 !bg-lime/10 !text-lime">
+              <span class="h-1.5 w-1.5 rounded-full bg-lime"></span>
+              متجر معدات التعقيم والمفاصل في السويس
+            </span>
+
+            <h1 class="mt-5 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+              الجيماوية
+              <span class="font-display block text-2xl tracking-tight text-lime sm:text-3xl">GYMAWAYA</span>
+            </h1>
+
+            <p class="mt-4 max-w-xl text-lg font-bold text-white/90 sm:text-xl">
+              أجهزة التعقيم الذكية ودعامات المفاصل الاحترافية!
+            </p>
+            <p class="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base">
+              اطلب أحدث أجهزة التعقيم بالبخار لصالات الجيم، ودعامات المفاصل وأحزمة رفع الأثقال الأصلية — واعرف
+              زحام أقرب جيم ليك في السويس قبل ما تروح.
+            </p>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#gyms" class="btn-primary">استكشف دليل الجيمات</a>
+              <a href="#store" class="btn-ghost">اطلب من المتجر</a>
+            </div>
+
+            <dl class="mt-9 grid grid-cols-3 gap-3 border-t border-line pt-6">
+              <div>
+                <dt class="text-[11px] font-bold text-muted">جيمات في الدليل</dt>
+                <dd id="heroGymCount" class="text-xl font-black text-lime sm:text-2xl">2</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold text-muted">مناطق بالسويس</dt>
+                <dd class="text-xl font-black text-white sm:text-2xl">5</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold text-muted">زحام لحظي</dt>
+                <dd class="text-xl font-black text-white sm:text-2xl">مباشر</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="relative">
+            <div class="overflow-hidden rounded-3xl border border-line bg-surface">
+              <img
+                src="./brand.jpg"
+                alt="فريق الجيماوية"
+                width="720"
+                height="540"
+                class="h-64 w-full object-cover sm:h-80"
+                fetchpriority="high"
+              />
+              <div class="grid grid-cols-2 gap-px bg-line">
+                <div class="bg-surface p-4">
+                  <p class="text-[11px] font-bold text-muted">تعقيم بالبخار</p>
+                  <p class="mt-1 text-sm font-extrabold text-white">للبارات والدنابل</p>
+                </div>
+                <div class="bg-surface p-4">
+                  <p class="text-[11px] font-bold text-muted">دعامات مفاصل</p>
+                  <p class="mt-1 text-sm font-extrabold text-white">ركبة ومعصم</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gyms" class="scroll-mt-24 border-b border-line py-12 sm:py-16">
+        <div class="container-x">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="eyebrow">Live crowd tracker</p>
+              <h2 class="section-title mt-2">دليل جيمات السويس وزحامها اللحظي</h2>
+              <p class="mt-2 text-sm text-muted">اختر الجيم لمعرفة عدد المتواجدين حالياً وطرق الدفع المتاحة.</p>
+            </div>
+            <span id="gymCount" class="chip self-start !text-xs sm:self-auto">2 جيم</span>
+          </div>
+
+          <div class="mt-6 grid gap-3 rounded-2xl border border-line bg-surface p-3 sm:grid-cols-[1.4fr_1fr_1fr] sm:p-4">
+            <label class="relative block">
+              <span class="sr-only">ابحث باسم الجيم</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input id="searchInput" type="search" class="field !pr-10" placeholder="ابحث باسم الجيم أو المنطقة…" />
+            </label>
+
+            <label class="block">
+              <span class="sr-only">المنطقة</span>
+              <select id="areaFilter" class="field">
+                <option value="">جميع مناطق السويس</option>
+                <option value="السلام">مدينة السلام / عتاقة</option>
+                <option value="فيصل">حي فيصل</option>
+                <option value="شارع الجيش">شارع الجيش / وسط البلد</option>
+                <option value="الأربعين">حي الأربعين</option>
+                <option value="بورتوفيق">بورتوفيق</option>
+              </select>
+            </label>
+
+            <label class="block">
+              <span class="sr-only">ترتيب</span>
+              <select id="sortFilter" class="field">
+                <option value="crowd">الأكثر ازدحاماً</option>
+                <option value="quiet">الأهدى دلوقتي</option>
+                <option value="name">الاسم أبجدياً</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="gymGrid" class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))]"></div>
+        </div>
+      </section>
+
+      <section id="store" class="scroll-mt-24 border-b border-line bg-surface/30 py-12 sm:py-16">
+        <div class="container-x">
+          <p class="eyebrow">Gym equipment &amp; sanitizing store</p>
+          <h2 class="section-title mt-2">متجر معدات التعقيم ودعامات الحماية</h2>
+          <p class="mt-2 max-w-2xl text-sm text-muted">
+            أجهزة تعقيم البارات والدنابل بالبخار، ودعامات المفاصل، وأحزمة رفع الأثقال. الطلب بيتم عبر فورم قصير أو
+            واتساب.
+          </p>
+
+          <div id="storeGrid" class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))]"></div>
+        </div>
+      </section>
+
+      <section id="supplements" class="scroll-mt-24 border-b border-line py-12 sm:py-16">
+        <div class="container-x">
+          <p class="eyebrow">Sports nutrition</p>
+          <h2 class="section-title mt-2">قسم المكملات الغذائية</h2>
+          <p class="mt-2 max-w-2xl text-sm text-muted">تعرف على أشهر المكملات الرياضية الأساسية لبناء جسم صحي وقوي.</p>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <article class="overflow-hidden rounded-2xl border border-line bg-surface">
+              <div class="relative h-40">
+                <img src="./gym-hero.avif" alt="مكمل الكرياتين" loading="lazy" class="h-full w-full object-cover" />
+                <span class="absolute right-3 top-3 rounded-lg bg-ink/85 px-2.5 py-1 font-display text-xs font-black tracking-widest text-cyan backdrop-blur">CREA</span>
+              </div>
+              <div class="p-4">
+                <h3 class="text-base font-extrabold">الكرياتين المونوهيدرات</h3>
+                <p class="mt-1 text-xs leading-6 text-muted">لزيادة القوة البدنية وتحسين الأداء الرياضي في التمارين عالية الشدة.</p>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-2xl border border-line bg-surface">
+              <div class="relative h-40">
+                <img src="./protein.webp" alt="مكمل بروتين الواي" loading="lazy" class="h-full w-full object-cover" />
+                <span class="absolute right-3 top-3 rounded-lg bg-ink/85 px-2.5 py-1 font-display text-xs font-black tracking-widest text-lime backdrop-blur">PRO</span>
+              </div>
+              <div class="p-4">
+                <h3 class="text-base font-extrabold">بروتين الواي (Whey)</h3>
+                <p class="mt-1 text-xs leading-6 text-muted">مصدر سريع الامتصاص لتسريع الاستشفاء وبناء الأنسجة العضلية.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculator" class="scroll-mt-24 py-12 sm:py-16">
+        <div class="container-x">
+          <p class="eyebrow">Fitness tools</p>
+          <h2 class="section-title mt-2">حاسبة مؤشر كتلة الجسم (BMI)</h2>
+          <p class="mt-2 max-w-2xl text-sm text-muted">اكتشف وزنك المثالي وسعراتك التقديرية لبدء التمرين الصحيح.</p>
+
+          <div class="mt-6 grid gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-6 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block">
+                  <span class="mb-1.5 block text-xs font-bold text-muted">وزنك الحالي (كجم)</span>
+                  <input id="weightInput" type="number" inputmode="decimal" min="20" max="350" class="field" placeholder="مثال: 75" />
+                </label>
+                <label class="block">
+                  <span class="mb-1.5 block text-xs font-bold text-muted">طولك (سم)</span>
+                  <input id="heightInput" type="number" inputmode="numeric" min="100" max="250" class="field" placeholder="مثال: 175" />
+                </label>
+              </div>
+              <button type="button" id="bmiButton" class="btn-primary mt-4 w-full sm:w-auto">احسب مؤشر اللياقة</button>
+            </div>
+            <div id="bmiResult" class="flex items-center justify-center rounded-xl border border-dashed border-line bg-ink/50 p-4 text-center text-xs text-muted">
+              اكتب الوزن والطول واضغط «احسب» — النتيجة تظهر هنا.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line bg-[#040608] py-10">
+      <div class="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-2.5">
+            <img src="logo.webp" alt="شعار الجيماوية" class="h-9 w-9 rounded-lg object-cover" />
+            <span class="text-base font-black text-lime">الجيماوية GYMAWAYA</span>
+          </div>
+          <p class="mt-3 max-w-sm text-xs leading-6 text-muted">
+            الدليل الرقمي لصالات الألعاب الرياضية بالسويس، ومتجر معدات التعقيم ودعامات المفاصل.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs font-black text-white">روابط سريعة</p>
+          <ul class="mt-3 space-y-2 text-xs text-muted">
+            <li><a href="#gyms" class="hover:text-lime">دليل الجيمات</a></li>
+            <li><a href="#store" class="hover:text-lime">المتجر</a></li>
+            <li><a href="#calculator" class="hover:text-lime">حاسبة الـ BMI</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-black text-white">تواصل معنا</p>
+          <ul class="mt-3 space-y-2 text-xs text-muted">
+            <li><a href="https://wa.me/201002246725" target="_blank" rel="noopener" class="hover:text-lime">واتساب: 01002246725</a></li>
+            <li><a href="https://www.instagram.com/gymawaya" target="_blank" rel="noopener" class="hover:text-lime">إنستجرام: gymawaya</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container-x mt-8 flex flex-col gap-2 border-t border-line pt-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> الجيماوية GYMAWAYA — جميع الحقوق محفوظة.</p>
+        <p>نسخة تجريبية: بيانات الجيمات والمتجر لأغراض العرض.</p>
+      </div>
+    </footer>
+
+    <div class="fixed bottom-4 left-4 z-40 flex flex-col gap-2">
+      <a
+        href="https://wa.me/201002246725?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85%D8%A7%D9%88%D9%8A%D8%A9"
+        target="_blank"
+        rel="noopener"
+        aria-label="تواصل على واتساب"
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/40 transition-transform hover:scale-105"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.3-1.3-.2-1.8.1-.4.6-1 .9-1.2.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.9 8 8 0 0 0 2 1.2c.3.1.5.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4v1.1Z" />
+        </svg>
+      </a>
+      <a
+        href="https://www.instagram.com/gymawaya"
+        target="_blank"
+        rel="noopener"
+        aria-label="إنستجرام الجيماوية"
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg shadow-black/40 transition-transform hover:scale-105"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6" aria-hidden="true">
+          <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.5.6.2 1 .5 1.4 1 .5.4.8.8 1 1.4.2.4.4 1 .5 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.5 2.2-.2.6-.5 1-1 1.4-.4.5-.8.8-1.4 1-.4.2-1 .4-2.2.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.5-.6-.2-1-.5-1.4-1-.5-.4-.8-.8-1-1.4-.2-.4-.4-1-.5-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.5-2.2.2-.6.5-1 1-1.4.4-.5.8-.8 1.4-1 .4-.2 1-.4 2.2-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8Zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm6.3-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0Z" />
+        </svg>
+      </a>
+    </div>
+
+    <div id="orderModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="w-full max-w-md rounded-2xl border border-lime/40 bg-surface p-5 shadow-2xl sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold text-muted">طلب من المتجر</p>
+            <h2 id="orderTitle" class="mt-1 text-lg font-black"></h2>
+            <p id="orderSummary" class="mt-1 text-xs text-lime"></p>
+          </div>
+          <button type="button" data-close-order aria-label="إغلاق" class="rounded-lg border border-line p-2 text-muted hover:text-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-4 w-4" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="orderForm" class="mt-4 space-y-3" novalidate>
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-bold text-muted">الاسم بالكامل</span>
+            <input id="orderName" class="field" placeholder="مثال: أحمد محمد" required />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-bold text-muted">رقم الموبايل</span>
+            <input id="orderPhone" class="field" inputmode="tel" placeholder="01xxxxxxxxx" required />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-xs font-bold text-muted">العنوان أو ملاحظات (اختياري)</span>
+            <textarea id="orderNotes" class="field resize-none" rows="2" placeholder="الحي / أقرب علامة"></textarea>
+          </label>
+          <p id="orderError" class="text-xs font-bold text-orange-400"></p>
+          <button type="submit" id="orderSubmit" class="btn-primary w-full">تأكيد الطلب</button>
+          <p class="text-center text-[11px] text-muted">بنستخدم بياناتك للتواصل وتأكيد التوصيل بس.</p>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
